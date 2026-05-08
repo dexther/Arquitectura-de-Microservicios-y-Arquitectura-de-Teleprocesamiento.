@@ -1,0 +1,500 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif}
+#app{background:#0d1117;color:#fff;min-height:600px;border-radius:12px;overflow:hidden;position:relative}
+.slide{display:none;min-height:600px;padding:0;position:relative;animation:fadeIn 0.3s ease}
+.slide.active{display:flex;flex-direction:column}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.btn-menu{position:absolute;top:16px;right:16px;background:#1e2a2a;border:1.5px solid #2dd4aa;color:#2dd4aa;padding:7px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;z-index:10;transition:background .2s}
+.btn-menu:hover{background:#2dd4aa22}
+.btn-menu i{font-size:15px}
+.teal{color:#2dd4aa}
+.accent-line{width:60px;height:4px;background:#2dd4aa;border-radius:2px;margin-bottom:20px}
+h1.title-xl{font-size:42px;font-weight:800;line-height:1.1;color:#fff}
+h2.slide-title{font-size:26px;font-weight:700;color:#2dd4aa;border-left:4px solid #2dd4aa;padding-left:14px}
+.subtitle-gray{color:#8b95a1;font-size:15px;line-height:1.6}
+.card{background:#1a2332;border:1px solid #253040;border-radius:10px;padding:20px;transition:border-color .2s,transform .2s;cursor:pointer}
+.card:hover{border-color:#2dd4aa55;transform:translateY(-2px)}
+.card-icon{font-size:26px;color:#2dd4aa;margin-bottom:10px}
+.card-label{color:#2dd4aa;font-weight:600;font-size:14px;margin-bottom:8px}
+.card-desc{color:#8b95a1;font-size:13px;line-height:1.5}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.check-item{display:flex;gap:10px;margin-bottom:14px;align-items:flex-start}
+.check-icon{color:#2dd4aa;font-size:18px;margin-top:1px;flex-shrink:0}
+.check-label{font-weight:600;color:#fff;font-size:14px}
+.check-text{color:#8b95a1;font-size:13px;margin-top:2px}
+.table-comp{width:100%;border-collapse:collapse}
+.table-comp th{background:#2dd4aa;color:#0d1117;padding:12px 16px;font-size:14px;font-weight:600;text-align:left}
+.table-comp td{padding:12px 16px;font-size:13px;color:#c9d1d9;border-bottom:1px solid #253040}
+.table-comp tr:last-child td{border-bottom:none}
+.table-comp td:first-child{font-weight:600;color:#fff}
+.pill{background:#1a2332;border:1px solid #2dd4aa33;border-radius:20px;padding:4px 12px;font-size:12px;color:#2dd4aa;display:inline-block}
+.video-card{background:#1a2332;border:1px solid #253040;border-radius:8px;padding:14px;display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.yt-icon{color:#ff4444;font-size:22px;flex-shrink:0}
+.video-title{font-size:13px;color:#c9d1d9;font-weight:500}
+.video-sub{font-size:11px;color:#6b7a8d;margin-top:2px}
+.diagram-box{background:#1a2332;border:1px solid #253040;border-radius:10px;padding:18px}
+.arch-row{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.arch-node{background:#0d1117;border:1.5px solid #2dd4aa;border-radius:6px;padding:6px 12px;font-size:12px;color:#2dd4aa;font-weight:500;text-align:center}
+.arch-arrow{color:#2dd4aa55;font-size:18px}
+.mono-node{background:#0d1117;border:1.5px solid #8b5cf6;border-radius:6px;padding:6px 12px;font-size:12px;color:#8b5cf6;font-weight:500;text-align:center}
+.vs-badge{background:#2dd4aa22;border:1px solid #2dd4aa44;color:#2dd4aa;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700}
+.chart-area{background:#0d1117;border-radius:8px;padding:12px;margin-top:8px;position:relative;height:120px}
+svg.chart-svg{width:100%;height:100%}
+.info-box{background:#0d1117;border:1px solid #253040;border-radius:8px;padding:14px}
+.info-box-label{font-size:12px;font-weight:600;color:#2dd4aa;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.section-header{padding:24px 32px 0}
+.section-body{padding:20px 32px 24px;flex:1}
+.teleproc-component{background:#0d1117;border-left:3px solid #2dd4aa;border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:10px}
+.teleproc-label{font-size:13px;font-weight:600;color:#fff}
+.teleproc-desc{font-size:12px;color:#8b95a1;margin-top:2px}
+.topo-card{background:#1a2332;border:1px solid #253040;border-radius:8px;padding:16px;border-bottom:3px solid #2dd4aa}
+.qa-box{background:#1a2332;border:1px solid #253040;border-radius:10px;padding:20px;text-align:center}
+.qa-icon{font-size:40px;color:#2dd4aa;margin-bottom:8px}
+.btn-restart{background:#1e2a2a;border:1.5px solid #2dd4aa;color:#2dd4aa;padding:9px 20px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px;margin:0 auto;transition:background .2s}
+.btn-restart:hover{background:#2dd4aa22}
+.btn-start{background:#1e2a2a;border:2px solid #2dd4aa;color:#2dd4aa;padding:14px 32px;border-radius:30px;cursor:pointer;font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:10px;transition:background .3s,transform .2s;margin-top:32px}
+.btn-start:hover{background:#2dd4aa22;transform:scale(1.03)}
+.breadcrumb{font-size:11px;color:#6b7a8d;margin-bottom:8px;letter-spacing:.5px}
+</style>
+
+<div id="app">
+
+<div id="s-home" class="slide active" style="justify-content:center;align-items:flex-start;padding:60px 48px">
+  <div style="max-width:600px">
+    <div class="teal" style="font-size:13px;font-weight:600;letter-spacing:1px;margin-bottom:20px;text-transform:uppercase">TELEPROCESOS | EVALUACIÓN 20%</div>
+    <h1 class="title-xl">Arquitecturas Modernas de <span class="teal">Redes y Sistemas</span></h1>
+    <p class="subtitle-gray" style="margin-top:18px;max-width:480px">Análisis integral de la Arquitectura de Microservicios y Teleprocesamiento: Evolución, componentes y aplicabilidad académica.</p>
+    <button class="btn-start" onclick="go('s-menu')">
+      Iniciar Presentación <i class="ti ti-chevron-right" aria-hidden="true"></i>
+    </button>
+  </div>
+</div>
+
+<div id="s-menu" class="slide" style="padding:40px 32px">
+  <h2 class="slide-title" style="margin-bottom:28px">Menú de Navegación Interactiva</h2>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card" onclick="go('s-micro-intro')">
+      <div class="card-icon"><i class="ti ti-box-multiple" aria-hidden="true"></i></div>
+      <div class="card-label">Microservicios</div>
+      <p class="card-desc">Fundamentos, modularidad y escalabilidad moderna.</p>
+    </div>
+    <div class="card" onclick="go('s-tele-intro')">
+      <div class="card-icon"><i class="ti ti-network" aria-hidden="true"></i></div>
+      <div class="card-label">Teleprocesamiento</div>
+      <p class="card-desc">Componentes históricos y transmisión de datos remota.</p>
+    </div>
+    <div class="card" onclick="go('s-comp')">
+      <div class="card-icon"><i class="ti ti-arrows-exchange" aria-hidden="true"></i></div>
+      <div class="card-label">Comparativa</div>
+      <p class="card-desc">Análisis de diferencias y casos de uso industrial.</p>
+    </div>
+  </div>
+  <div style="max-width:calc(33% - 8px)">
+    <div class="card" onclick="go('s-qa')">
+      <div class="card-icon"><i class="ti ti-help-circle" aria-hidden="true"></i></div>
+      <div class="card-label">Recursos y Q&A</div>
+      <p class="card-desc">Video referencias y sesión de preguntas.</p>
+    </div>
+  </div>
+</div>
+
+<div id="s-micro-intro" class="slide" style="justify-content:center;align-items:center;text-align:center;background:#0d1117">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div>
+    <div class="accent-line" style="margin:0 auto 20px"></div>
+    <h1 style="font-size:36px;font-weight:800;color:#fff">Arquitectura de<br>Microservicios</h1>
+    <p class="subtitle-gray" style="margin-top:14px;max-width:480px;margin-left:auto;margin-right:auto">El paradigma de la descomposición funcional para sistemas resilientes y altamente escalables en la nube.</p>
+    <div style="margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-menu" style="position:static" onclick="go('s-mono-vs-micro')">Monolitos vs Microservicios <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</div>
+
+<div id="s-mono-vs-micro" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">MICROSERVICIOS</div>
+    <h2 class="slide-title">Monolitos vs. Microservicios</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid2" style="gap:20px">
+      <div>
+        <p class="subtitle-gray" style="margin-bottom:16px;font-size:14px">A diferencia de la arquitectura <strong style="color:#fff">monolítica</strong> (todo el código en un solo proceso), los <strong style="color:#2dd4aa">microservicios</strong> dividen la aplicación en servicios pequeños e independientes.</p>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Autonomía</div><div class="check-text">Cada servicio se desarrolla y despliega por separado.</div></div></div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Especialización</div><div class="check-text">Cada microservicio resuelve una capacidad de negocio específica.</div></div></div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Poliglotismo</div><div class="check-text">Permite usar diferentes lenguajes o bases de datos por servicio.</div></div></div>
+      </div>
+      <div class="diagram-box">
+        <div style="display:flex;gap:10px;align-items:center;justify-content:center;margin-bottom:14px">
+          <span style="font-size:12px;color:#8b95a1">Monolítico</span>
+          <span class="vs-badge">VS</span>
+          <span style="font-size:12px;color:#8b95a1">Microservicios</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div>
+            <div class="mono-node" style="margin-bottom:6px;text-align:center">UI Layer</div>
+            <div class="mono-node" style="margin-bottom:6px;text-align:center">Business Logic</div>
+            <div class="mono-node" style="text-align:center">Data Layer</div>
+            <div style="text-align:center;margin-top:6px"><span style="font-size:11px;color:#8b5cf6;background:#8b5cf611;padding:2px 8px;border-radius:4px">Monolito</span></div>
+          </div>
+          <div>
+            <div style="text-align:center;margin-bottom:4px"><div style="font-size:11px;color:#8b95a1;margin-bottom:4px">User Interface</div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:4px">
+              <div class="arch-node" style="font-size:10px;padding:4px">Svc A</div>
+              <div class="arch-node" style="font-size:10px;padding:4px">Svc B</div>
+              <div class="arch-node" style="font-size:10px;padding:4px">Svc C</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px">
+              <div class="arch-node" style="font-size:10px;padding:4px;border-color:#374151">DB</div>
+              <div class="arch-node" style="font-size:10px;padding:4px;border-color:#374151">DB</div>
+              <div class="arch-node" style="font-size:10px;padding:4px;border-color:#374151">DB</div>
+            </div>
+            <div style="text-align:center;margin-top:6px"><span style="font-size:11px;color:#2dd4aa;background:#2dd4aa11;padding:2px 8px;border-radius:4px">Microservicios</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px;text-align:right"><button class="btn-menu" style="position:static;display:inline-flex" onclick="go('s-eco')">Ecosistema y Componentes <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+</div>
+
+<div id="s-eco" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">MICROSERVICIOS</div>
+    <h2 class="slide-title">Ecosistema y Componentes</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid3" style="gap:14px">
+      <div class="card" style="border-bottom:3px solid #2dd4aa;cursor:default">
+        <div class="card-icon"><i class="ti ti-door-enter" aria-hidden="true"></i></div>
+        <div class="card-label" style="color:#fff">API Gateway</div>
+        <p class="card-desc">Punto de entrada único que enruta las peticiones de los clientes a los servicios correspondientes.</p>
+      </div>
+      <div class="card" style="border-bottom:3px solid #2dd4aa;cursor:default">
+        <div class="card-icon"><i class="ti ti-radar" aria-hidden="true"></i></div>
+        <div class="card-label" style="color:#fff">Service Discovery</div>
+        <p class="card-desc">Mecanismo para que los servicios se localicen entre sí dinámicamente en la red.</p>
+      </div>
+      <div class="card" style="border-bottom:3px solid #2dd4aa;cursor:default">
+        <div class="card-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+        <div class="card-label" style="color:#fff">DB per Service</div>
+        <p class="card-desc">Cada servicio gestiona su propia persistencia para garantizar el acoplamiento débil.</p>
+      </div>
+    </div>
+    <div class="diagram-box" style="margin-top:16px">
+      <div class="arch-row">
+        <div class="arch-node">Cliente</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-node" style="background:#2dd4aa11">API Gateway</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-node">Svc Usuarios</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-node" style="border-color:#374151">DB 🗄</div>
+      </div>
+      <div class="arch-row">
+        <div style="width:90px"></div>
+        <span class="arch-arrow" style="visibility:hidden">→</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          <span class="arch-arrow" style="transform:rotate(90deg)">→</span>
+          <div class="arch-node" style="background:#2dd4aa11">Service Discovery</div>
+          <span class="arch-arrow" style="transform:rotate(90deg)">→</span>
+        </div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-node">Svc Pedidos</div>
+        <span class="arch-arrow">→</span>
+        <div class="arch-node" style="border-color:#374151">DB 🗄</div>
+      </div>
+    </div>
+    <div style="margin-top:12px;text-align:right"><button class="btn-menu" style="position:static;display:inline-flex" onclick="go('s-escala')">Escalabilidad <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+</div>
+
+<div id="s-escala" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">MICROSERVICIOS</div>
+    <h2 class="slide-title">Tendencia de Adopción y Escalabilidad</h2>
+  </div>
+  <div class="section-body">
+    <div class="chart-area" style="height:160px">
+      <svg class="chart-svg" viewBox="0 0 600 130" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2dd4aa" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="#2dd4aa" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,120 C100,110 200,90 300,60 C400,30 500,10 600,5" stroke="#2dd4aa" stroke-width="2.5" fill="none"/>
+        <path d="M0,120 C100,110 200,90 300,60 C400,30 500,10 600,5 L600,130 L0,130 Z" fill="url(#chartGrad)"/>
+        <text x="8" y="126" fill="#6b7a8d" font-size="11">Inicio Proyecto</text>
+        <text x="480" y="126" fill="#6b7a8d" font-size="11">Escala Masiva</text>
+      </svg>
+    </div>
+    <p class="subtitle-gray" style="font-size:13px;text-align:center;margin-top:10px;font-style:italic">La arquitectura de microservicios permite un crecimiento de tráfico exponencial manteniendo la latencia bajo control mediante el escalado horizontal individual de componentes críticos.</p>
+    <div style="margin-top:16px"><button class="btn-menu" style="position:static;display:inline-flex" onclick="go('s-desafios')">Desafíos de Implementación <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+</div>
+
+<div id="s-desafios" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">MICROSERVICIOS</div>
+    <h2 class="slide-title">Desafíos de Implementación</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid2">
+      <div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Complejidad Operativa</div><div class="check-text">Requiere automatización avanzada (CI/CD) y orquestación (Kubernetes).</div></div></div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Consistencia de Datos</div><div class="check-text">Gestionar transacciones distribuidas es más difícil que en un sistema centralizado.</div></div></div>
+      </div>
+      <div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Latencia de Red</div><div class="check-text">La comunicación entre servicios a través de la red introduce retardos adicionales.</div></div></div>
+        <div class="check-item"><span class="check-icon"><i class="ti ti-circle-check-filled" aria-hidden="true"></i></span><div><div class="check-label">Monitoreo</div><div class="check-text">Es vital tener trazabilidad distribuida para entender el flujo de las peticiones.</div></div></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <span class="pill"><i class="ti ti-brand-docker" aria-hidden="true"></i> Docker</span>
+      <span class="pill"><i class="ti ti-settings" aria-hidden="true"></i> Kubernetes</span>
+      <span class="pill"><i class="ti ti-arrows-shuffle" aria-hidden="true"></i> CI/CD</span>
+      <span class="pill"><i class="ti ti-activity" aria-hidden="true"></i> Distributed Tracing</span>
+    </div>
+  </div>
+</div>
+
+<div id="s-tele-intro" class="slide" style="justify-content:center;align-items:center;text-align:center;background:#0d1117">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div>
+    <div class="accent-line" style="margin:0 auto 20px"></div>
+    <h1 style="font-size:36px;font-weight:800;color:#fff">Arquitectura de<br>Teleprocesamiento</h1>
+    <p class="subtitle-gray" style="margin-top:14px;max-width:480px;margin-left:auto;margin-right:auto">La base fundamental de la informática remota: Procesamiento de datos a través de sistemas de telecomunicaciones.</p>
+    <div style="margin-top:28px">
+      <button class="btn-menu" style="position:static;display:inline-flex;margin:0 auto" onclick="go('s-elementos')">Ver Elementos del Sistema <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</div>
+
+<div id="s-elementos" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">TELEPROCESAMIENTO</div>
+    <h2 class="slide-title">Elementos del Sistema de Teleproceso</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid2" style="gap:20px">
+      <div>
+        <p class="subtitle-gray" style="font-size:13px;margin-bottom:14px">El teleprocesamiento permite la ejecución de aplicaciones en un computador central desde terminales remotos conectados por medios de transmisión.</p>
+        <div class="teleproc-component"><div class="teleproc-label"><i class="ti ti-device-laptop" aria-hidden="true" style="color:#2dd4aa"></i> Terminales</div><div class="teleproc-desc">Dispositivos de entrada/salida de datos del usuario.</div></div>
+        <div class="teleproc-component"><div class="teleproc-label"><i class="ti ti-sitemap" aria-hidden="true" style="color:#2dd4aa"></i> Unidad de Control de Líneas</div><div class="teleproc-desc">Gestiona el tráfico entre terminales y el host.</div></div>
+        <div class="teleproc-component"><div class="teleproc-label"><i class="ti ti-wave-sine" aria-hidden="true" style="color:#2dd4aa"></i> Modems</div><div class="teleproc-desc">Adaptan la señal digital al canal de transmisión analógico.</div></div>
+        <div class="teleproc-component"><div class="teleproc-label"><i class="ti ti-server" aria-hidden="true" style="color:#2dd4aa"></i> Host (Computador Central)</div><div class="teleproc-desc">Donde reside la lógica y el procesamiento de datos.</div></div>
+      </div>
+      <div class="diagram-box">
+        <div style="font-size:12px;color:#6b7a8d;margin-bottom:10px;text-align:center">Diagrama IMS/TM</div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+          <div style="display:flex;gap:8px;justify-content:center">
+            <div class="arch-node" style="font-size:11px">BMP</div>
+            <div class="arch-node" style="font-size:11px">BMP</div>
+          </div>
+          <div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;width:100%;padding:0 8px">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="width:28px;height:20px;background:#1a2332;border:1px solid #374151;border-radius:3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-device-desktop" style="font-size:12px;color:#8b95a1" aria-hidden="true"></i></div>
+              <div style="width:28px;height:20px;background:#1a2332;border:1px solid #374151;border-radius:3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-device-desktop" style="font-size:12px;color:#8b95a1" aria-hidden="true"></i></div>
+              <div style="width:28px;height:20px;background:#1a2332;border:1px solid #374151;border-radius:3px;display:flex;align-items:center;justify-content:center"><i class="ti ti-device-desktop" style="font-size:12px;color:#8b95a1" aria-hidden="true"></i></div>
+            </div>
+            <div class="arch-node" style="height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#2dd4aa11">
+              <div style="font-size:10px;color:#6b7a8d">Control Region</div>
+              <div style="font-size:11px;color:#2dd4aa;border:1px solid #2dd4aa44;padding:2px 6px;border-radius:3px">DLI</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div class="arch-node" style="font-size:10px;padding:3px 6px">MPR</div>
+              <div class="arch-node" style="font-size:10px;padding:3px 6px">MPR</div>
+              <div class="arch-node" style="font-size:10px;padding:3px 6px">MPR</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="arch-node" style="font-size:10px">DBRC</div>
+            <div class="arch-node" style="font-size:10px">DLI/SAS</div>
+          </div>
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="text-align:center"><div class="arch-node" style="font-size:10px;border-color:#374151">FP 🗃</div></div>
+            <div style="text-align:center"><div class="arch-node" style="font-size:10px;border-color:#374151">FF 🗃</div></div>
+          </div>
+          <div style="font-size:10px;color:#6b7a8d">databases</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:10px;text-align:right"><button class="btn-menu" style="position:static;display:inline-flex" onclick="go('s-topos')">Topologías de Red <i class="ti ti-arrow-right" aria-hidden="true"></i></button></div>
+  </div>
+</div>
+
+<div id="s-topos" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">TELEPROCESAMIENTO</div>
+    <h2 class="slide-title">Configuraciones de Red (Topologías)</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid2" style="gap:16px">
+      <div class="diagram-box">
+        <div style="font-size:12px;color:#6b7a8d;margin-bottom:12px;text-align:center;font-weight:600">Topologías de Red Comunes</div>
+        <svg viewBox="0 0 240 180" style="width:100%;height:auto">
+          <rect x="5" y="5" width="110" height="75" rx="6" fill="#1a2332" stroke="#253040" stroke-width="1"/>
+          <text x="60" y="20" fill="#6b7a8d" font-size="9" text-anchor="middle">Punto a Punto</text>
+          <rect x="15" y="30" width="22" height="14" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1.2"/>
+          <rect x="75" y="30" width="22" height="14" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1.2"/>
+          <line x1="37" y1="37" x2="75" y2="37" stroke="#2dd4aa" stroke-width="1.5"/>
+          <rect x="15" y="50" width="22" height="14" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1.2"/>
+          <rect x="75" y="50" width="22" height="14" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1.2"/>
+          <line x1="37" y1="57" x2="75" y2="57" stroke="#2dd4aa" stroke-width="1.5"/>
+
+          <rect x="125" y="5" width="110" height="75" rx="6" fill="#1a2332" stroke="#253040" stroke-width="1"/>
+          <text x="180" y="20" fill="#6b7a8d" font-size="9" text-anchor="middle">Multipunto (Bus)</text>
+          <line x1="135" y1="42" x2="225" y2="42" stroke="#2dd4aa" stroke-width="1.5"/>
+          <rect x="138" y="48" width="18" height="12" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <rect x="162" y="48" width="18" height="12" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <rect x="186" y="48" width="18" height="12" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <rect x="210" y="48" width="15" height="12" rx="2" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="147" y1="42" x2="147" y2="48" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="171" y1="42" x2="171" y2="48" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="195" y1="42" x2="195" y2="48" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="217" y1="42" x2="217" y2="48" stroke="#2dd4aa" stroke-width="1"/>
+
+          <rect x="5" y="90" width="110" height="85" rx="6" fill="#1a2332" stroke="#253040" stroke-width="1"/>
+          <text x="60" y="105" fill="#6b7a8d" font-size="9" text-anchor="middle">Estrella</text>
+          <circle cx="60" cy="145" r="8" fill="#0d1117" stroke="#2dd4aa" stroke-width="1.5"/>
+          <circle cx="25" cy="125" r="6" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="95" cy="125" r="6" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="25" cy="160" r="6" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="95" cy="160" r="6" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="31" y1="125" x2="52" y2="145" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="89" y1="125" x2="68" y2="145" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="31" y1="160" x2="52" y2="145" stroke="#2dd4aa" stroke-width="1"/>
+          <line x1="89" y1="160" x2="68" y2="145" stroke="#2dd4aa" stroke-width="1"/>
+
+          <rect x="125" y="90" width="110" height="85" rx="6" fill="#1a2332" stroke="#253040" stroke-width="1"/>
+          <text x="180" y="105" fill="#6b7a8d" font-size="9" text-anchor="middle">Anillo</text>
+          <circle cx="180" cy="143" r="28" fill="none" stroke="#2dd4aa" stroke-width="1.5"/>
+          <circle cx="180" cy="115" r="5" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="208" cy="143" r="5" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="180" cy="171" r="5" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+          <circle cx="152" cy="143" r="5" fill="#0d1117" stroke="#2dd4aa" stroke-width="1"/>
+        </svg>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="topo-card">
+          <div style="font-weight:600;color:#fff;font-size:14px;margin-bottom:6px"><i class="ti ti-arrows-exchange" aria-hidden="true" style="color:#2dd4aa"></i> Punto a Punto (P2P)</div>
+          <p style="font-size:13px;color:#8b95a1">Conexión directa y exclusiva entre el terminal y el computador central. Mayor velocidad pero mayor costo.</p>
+        </div>
+        <div class="topo-card">
+          <div style="font-weight:600;color:#fff;font-size:14px;margin-bottom:6px"><i class="ti ti-topology-star" aria-hidden="true" style="color:#2dd4aa"></i> Multipunto (Multi-drop)</div>
+          <p style="font-size:13px;color:#8b95a1">Varios terminales comparten una misma línea de comunicación mediante protocolos de selección (Polling/Selecting).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="s-comp" class="slide">
+  <button class="btn-menu" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">COMPARATIVA</div>
+    <h2 class="slide-title">Análisis Comparativo</h2>
+  </div>
+  <div class="section-body">
+    <table class="table-comp">
+      <thead>
+        <tr>
+          <th>Característica</th>
+          <th>Teleprocesamiento</th>
+          <th>Microservicios</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Enfoque</td>
+          <td>Acceso remoto a un host central.</td>
+          <td>Distribución lógica de funciones.</td>
+        </tr>
+        <tr>
+          <td>Escalado</td>
+          <td>Vertical (mejorar el Host).</td>
+          <td>Horizontal (más instancias de servicios).</td>
+        </tr>
+        <tr>
+          <td>Conectividad</td>
+          <td>Líneas dedicadas o conmutadas.</td>
+          <td>Protocolos HTTP/gRPC/Cloud.</td>
+        </tr>
+        <tr>
+          <td>Disponibilidad</td>
+          <td>Punto único de falla (Host).</td>
+          <td>Alta resiliencia (aislamiento de fallos).</td>
+        </tr>
+        <tr>
+          <td>Era típica de uso</td>
+          <td>Décadas 60-90, mainframes.</td>
+          <td>2010s–presente, cloud-native.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top:14px;gap:12px">
+      <div class="info-box"><div class="info-box-label">Teleprocesamiento</div><p style="font-size:12px;color:#8b95a1">Modelo centralizado. Toda la inteligencia en el host. Los terminales son "thin clients". Confiable para operaciones críticas bancarias.</p></div>
+      <div class="info-box"><div class="info-box-label">Microservicios</div><p style="font-size:12px;color:#8b95a1">Modelo distribuido. Servicios independientes y especializados. Permite despliegue continuo y alta disponibilidad en entornos cloud.</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="s-qa" class="slide">
+  <button class="btn-menu" style="background:#1a2332;border-color:#374151;color:#8b95a1;top:16px;right:16px" onclick="go('s-menu')"><i class="ti ti-home" aria-hidden="true"></i> Menú</button>
+  <div class="section-header">
+    <div class="breadcrumb">RECURSOS</div>
+    <h2 class="slide-title">Recursos Académicos y Q&A</h2>
+  </div>
+  <div class="section-body">
+    <div class="grid2" style="gap:20px">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><i class="ti ti-brand-youtube" style="color:#ff4444;font-size:20px" aria-hidden="true"></i><span style="font-weight:600;font-size:14px">Videos Recomendados</span></div>
+        <div class="video-card">
+          <i class="ti ti-player-play" style="color:#ff4444;font-size:22px" aria-hidden="true"></i>
+          <div><div class="video-title">Introduction to Microservices (Martin Fowler Concept)</div><div class="video-sub">Fundamentos del paradigma de microservicios</div></div>
+        </div>
+        <div class="video-card">
+          <i class="ti ti-player-play" style="color:#ff4444;font-size:22px" aria-hidden="true"></i>
+          <div><div class="video-title">Teleprocessing Systems Evolution (Vintage Computing)</div><div class="video-sub">Historia e impacto del teleprocesamiento</div></div>
+        </div>
+        <div class="video-card">
+          <i class="ti ti-player-play" style="color:#ff4444;font-size:22px" aria-hidden="true"></i>
+          <div><div class="video-title">API Gateways and Service Mesh Explained</div><div class="video-sub">Ecosistema moderno de microservicios</div></div>
+        </div>
+      </div>
+      <div class="qa-box">
+        <div class="qa-icon"><i class="ti ti-message-dots" aria-hidden="true"></i></div>
+        <div style="font-size:22px;font-weight:700;margin-bottom:4px">¿Preguntas?</div>
+        <p class="subtitle-gray" style="margin-bottom:16px">Teleprocesos — Periodo 2026-I</p>
+        <div style="background:#0d1117;border-radius:8px;padding:14px;text-align:left;font-size:13px;margin-bottom:16px">
+          <div style="color:#6b7a8d;margin-bottom:4px">Estudiante:</div>
+          <div style="color:#fff;font-weight:500">Dexther Gomez</div>
+          <div style="color:#6b7a8d;margin-top:8px;margin-bottom:4px">Sección:</div>
+          <div style="color:#fff;font-weight:500">[Sección]</div>
+          <div style="color:#6b7a8d;margin-top:8px;margin-bottom:4px">Profesora:</div>
+          <div style="color:#fff;font-weight:500">Carly Tineo</div>
+        </div>
+        <button class="btn-restart" onclick="go('s-home')"><i class="ti ti-refresh" aria-hidden="true"></i> Reiniciar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el){el.classList.add('active');el.scrollIntoView&&el.scrollIntoView({block:'nearest'})}
+}
+</script>
